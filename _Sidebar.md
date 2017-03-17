@@ -2,7 +2,7 @@
     * Minimum configuration
     * Complete DSL
 * [Library](Library)
-    * Minimum configuration
+    * [Minimum configuration](Library#xam-library-plugin)
     * Complete DSL
 * nunit
     * Minimum configuration
