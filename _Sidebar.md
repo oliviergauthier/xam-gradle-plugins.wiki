@@ -1,4 +1,4 @@
-* [Application]
+* (Application)
     * Minimum configuration
     * Complete DSL
 * [Library](Library)
