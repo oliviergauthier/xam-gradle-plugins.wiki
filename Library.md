@@ -1,3 +1,5 @@
+# Xamarin Library Plugin 
+
 This plugin provides following gradle  tasks :
 - build : build library with xbuild
 - package : create nuget package
