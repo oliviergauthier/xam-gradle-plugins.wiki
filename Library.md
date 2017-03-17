@@ -1,6 +1,6 @@
 # Xamarin Library Plugin 
 
-This plugin provides following gradle  tasks :
+This plugin provides following gradle tasks :
 - build : build library with xbuild
 - package : create nuget package
 - install : install package in local folder
@@ -9,7 +9,7 @@ This plugin provides following gradle  tasks :
 
 **Notes :**
 * By default, use first solution file found in project folder
-* in packages.*.assemblies.target.includes, you can specify assembly path or csproj name references in solution. Plugin will re
+* in packages.*.assemblies.target.includes, you can specify assembly path or csproj name references in solution. Plugin will resolve assemblies of project
 
 ## Minimum configuration requirement
 
