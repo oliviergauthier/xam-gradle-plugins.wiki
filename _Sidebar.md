@@ -1,7 +1,7 @@
 * Application
     * Minimum configuration
     * Complete DSL
-* Library
+* [Library](Library)
     * Minimum configuration
     * Complete DSL
 * nunit
