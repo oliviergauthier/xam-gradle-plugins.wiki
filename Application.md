@@ -1,0 +1,1 @@
+# xamarin-application-plugin
