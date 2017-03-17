@@ -85,3 +85,67 @@ Total time: 5.213 secs
 ```
 
 ## Complete DSL
+```
+buildscript {
+    repositories {
+        mavenLocal()
+    }
+    dependencies {
+        classpath 'com.betomorrow.gradle:xamarin-library-plugin:1.0-SNAPSHOT'
+    }
+}
+
+apply plugin: 'xamarin-library-plugin'
+
+name = "Xam.ACME.CrossLib"
+version = "1.0.0-SNAPSHOT"
+
+deploy {
+    local {
+        path "fake/directory"   // install directory, default : ~/.nuget/packages
+        format "nuget2"         // nuget format (nuget2|nuget3), default : nuget3
+    }
+    remote {
+        url = "http://fake.url" // remote repository url
+        apiKey = "12345789"     // nuget apiKey
+    }
+}
+
+nuspec {
+
+    packages {
+        SampleLib {
+
+            authors = "John Doe"
+            owners = "com.acme"
+
+            description = "Sample for nuspec package plugin"
+
+            dependencies {
+                dependency "Xamarin.Forms:[1.4.3,)"
+                dependency "Xam.ACME.Commons:[1.0.0,)"
+                dependency "net40:Xamarin.Forms:[1.4.3,)"
+                dependency "net40:Xam.ACME.Commons:[1.0.0,)"
+            }
+
+            assemblies {
+                target {
+                    dest "lib/portable-net45+wp8+wpa81+win8+MonoAndroid10+MonoTouch10+Xamarin.iOS10"
+                    includes "CrossLib.Abstractions", "CrossLib"
+                }
+
+                target {
+                    dest "lib/MonoAndroid10"
+                    includes "CrossLib.Abstractions", "CrossLib.Droid"
+                }
+
+                target {
+                    dest "lib/Xamarin.iOS10"
+                    includes "CrossLib.Abstractions", "CrossLib.IOS"
+                }
+            }
+        }
+    }
+}
+
+```
