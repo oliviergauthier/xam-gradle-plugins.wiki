@@ -1,12 +1,4 @@
-# xam-gradle-plugin 
-
-Set of gradle plugins to build Xamarin mobile application (iOS/Android) and librairies.
-- xam-application-plugin
-- xam-library-plugin
-- xam-test-plugin 
-
-
-## xam-library-plugin
+# xam-library-plugin
 
 This plugin provides following gradle  tasks :
 - build : build library with xbuild
@@ -14,7 +6,7 @@ This plugin provides following gradle  tasks :
 - install : install package in local folder
 - deploy : deploy package on nuget server like (NugetServer, Sonatype Nexus, ...)
 
-### Minimum configuration requirement
+## Minimum configuration requirement
 
 ```groovy
 buildscript {
@@ -97,4 +89,4 @@ Total time: 5.213 secs
 
 ```
 
-### Complete DSL
+## Complete DSL
