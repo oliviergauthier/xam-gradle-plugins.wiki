@@ -18,11 +18,9 @@ buildscript {
    }
 }
 
-
 apply plugin: 'xamarin-library-plugin'
 
 version = "1.0.0-SNAPSHOT"
-
 
 publish {
     remote {
@@ -33,14 +31,11 @@ publish {
 
 nuspec {
 
-    authors "John Doe"
-    owners "com.acme"
     description "Sample for nuspec package plugin"
 
     packages {
         "SampleLib" {
             packageId = "Xam.SampleLib"
-        
             assemblies {
                 target {
                     dest "lib/portable-net45+wp8+wpa81+win8+MonoAndroid10+MonoTouch10+Xamarin.iOS10"
