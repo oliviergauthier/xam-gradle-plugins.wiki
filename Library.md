@@ -6,6 +6,10 @@ This plugin provides following gradle  tasks :
 - install : install package in local folder
 - deploy : deploy package on nuget server like (NugetServer, Sonatype Nexus, ...)
 
+**Note :**
+* By default, use first solution file found in project folder
+* in packages.*.assemblies.target.includes, you can specify assembly path or csproj name references in solution. Plugin will re
+
 ## Minimum configuration requirement
 
 ```groovy
