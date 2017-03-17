@@ -1,4 +1,4 @@
-# xam-library-plugin
+# Xamarin Library Plugin
 
 This plugin provides following gradle  tasks :
 - build : build library with xbuild
