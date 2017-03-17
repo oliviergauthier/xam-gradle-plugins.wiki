@@ -100,6 +100,11 @@ apply plugin: 'xamarin-library-plugin'
 name = "Xam.ACME.CrossLib"
 version = "1.0.0-SNAPSHOT"
 
+library {
+    solution      // default : first sln file found in current folder
+    configuration // default : Release
+}
+
 deploy {
     local {
         path "fake/directory"   // install directory, default : ~/.nuget/packages
@@ -113,36 +118,50 @@ deploy {
 
 nuspec {
 
+     // Globale nuspec properties
+
+    version // default : version number from project.version
+    suffix // default : suffix version from project.version
+    authors
+    owners
+    licenseUrl
+    projectUrl
+    iconUrl
+    requireLicenseAcceptance
+    description
+    releaseNotes
+    copyright
+    tags
+
     packages {
         SampleLib {
 
-            authors = "John Doe"
-            owners = "com.acme"
+            // Following properties are inherited from globale nuspec properties
 
-            description = "Sample for nuspec package plugin"
+            version
+            suffix
+            authors
+            owners
+            licenseUrl
+            projectUrl
+            iconUrl
+            requireLicenseAcceptance
+            description
+            releaseNotes
+            copyright
+            tags
 
             dependencies {
-                dependency "Xamarin.Forms:[1.4.3,)"
-                dependency "Xam.ACME.Commons:[1.0.0,)"
-                dependency "net40:Xamarin.Forms:[1.4.3,)"
-                dependency "net40:Xam.ACME.Commons:[1.0.0,)"
+                dependency "Xamarin.Forms:[1.4.3,)" // <Name>:<Version Restriction>
+                [...]
             }
 
             assemblies {
                 target {
-                    dest "lib/portable-net45+wp8+wpa81+win8+MonoAndroid10+MonoTouch10+Xamarin.iOS10"
-                    includes "CrossLib.Abstractions", "CrossLib"
+                    dest "lib/portable-net45+wp8+wpa81+win8+MonoAndroid10+MonoTouch10+Xamarin.iOS10" // directory in nuget package
+                    includes "CrossLib.Abstractions", "CrossLib" // Project assemblies to include
                 }
-
-                target {
-                    dest "lib/MonoAndroid10"
-                    includes "CrossLib.Abstractions", "CrossLib.Droid"
-                }
-
-                target {
-                    dest "lib/Xamarin.iOS10"
-                    includes "CrossLib.Abstractions", "CrossLib.IOS"
-                }
+                [...]
             }
         }
     }
