@@ -76,5 +76,47 @@ Total time: 0.726 secs
 ## Complete DSL
 
 ```groovy
+buildscript {
+   repositories {
+       mavenLocal()
+   }
+   dependencies {
+        classpath 'com.betomorrow.gradle:xamarin-application-plugin:1.0-SNAPSHOT'
+   }
+}
+
+apply plugin: 'xamarin-application-plugin'
+
+application {
+
+    // global settings
+    solution = "SampleApp.sln"          // default : First solution file found in project folder
+    configuration = "Release"           // default : Release
+    appName = "SampleApp"               // default : project.name
+    appVersion = "42"                   // versionName (Android) / shortVersion (iOS)
+    storeVersion = "1.0"                // versionCode (Android) / version (iOS)
+    packageName = "com.acme.SampleApp"  // packageName (Android) / bundleIdentifier (iOS)
+
+    android {
+        appName = "SampleApp.Droid"                         // default : Droid or first android project in solution 
+        output = "dist/SampleApp.apk"                       // default : dist/<appName>-<appVersion>.apk
+        manifest = "Droid/Properties/AndroidManifest.xml"   // default : <Android Project Dir>/Properties/AndroidManifest.xml
+        projectFile = "Droid/SampleApp.Droid.csproj"        // default : csproj of project name <appName>
+        appVersion = 42                                     // (read-only) default : inherited from global settings
+        storeVersion = "1.0"                                // (read-only) default : inherited from global settings
+        packageName = "com.acme.SampleApp"                  // (read-only) default : inherited from global settings
+    } 
+
+    ios {
+        appName = "SampleApp.iOS"                           // default : Droid or first android project in solution 
+        output = "dist/SampleApp.ipa"                       // default : dist/<appName>-<appVersion>.apk
+        infoPlist = "iOS/Properties/Info.plist"             // default : <Android Project Dir>/Properties/AndroidManifest.xml
+        projectFile = "iOS/SampleApp.iOS.csproj"                // default : csproj of project name <appName>
+        bundleShortVersion = "1.0"                          // (read-only) default : inherited from global settings
+        bundleVersion = "1.0"                               // (read-only) default : inherited from global settings
+        bundleIdentifier = "com.acme.SampleApp"             // (read-only) default : inherited from global settings
+        platform = "iPhone"                                 // default : iphone
+    }
+}
 
 ```

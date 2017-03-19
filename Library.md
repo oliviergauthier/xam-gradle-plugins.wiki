@@ -123,7 +123,7 @@ deploy {
 
 nuspec {
 
-     // Globale nuspec properties
+     // Global nuspec properties
 
     version // default : version number from project.version
     suffix // default : suffix version from project.version
@@ -141,7 +141,7 @@ nuspec {
     packages {
         SampleLib {
 
-            // Following properties are inherited from globale nuspec properties
+            // Following properties are inherited from global nuspec properties
 
             version
             suffix

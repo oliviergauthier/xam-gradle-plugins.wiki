@@ -2,16 +2,18 @@
 
 Set of gradle plugins to build Xamarin mobile application (iOS/Android) and librairies.
 
-## xamarin-application-plugin :
-* Update Info.plist and AndroidManifest.xml
-* Build applications with xbuild to dist folder
+* **xamarin-application-plugin :** Build ios/android Application
+* **xamarin-library-plugin :** Build/Package/Deploy Nuget Library
+* **xamarin-test-plugin :** Build and run nunit test
 
-## xamarin-library-plugin
-* Build library
-* Create nuget package
-* Install package
-* Deploy nuget package
+## Installation
+Install in local repository 
+```bash
+gradlew install
+```
 
-## xamarin-test-plugin 
-* Build test
-* Run nunit tests
+## Deploy
+Deploy on personal repository like nexus (Sonatype)
+```bash
+gradlew publish -Ppassword=<PASSWORD> -Puser=<USERNAME> -Purl=<REPOSITORY_URL>
+```
