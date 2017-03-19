@@ -6,7 +6,7 @@ Set of gradle plugins to build Xamarin mobile application (iOS/Android) and libr
 * **xamarin-library-plugin :** Build/Package/Deploy Nuget Library
 * **xamarin-test-plugin :** Build and run nunit test
 
-## Installation
+## Install
 Install in local repository 
 ```bash
 gradlew install
