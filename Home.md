@@ -9,6 +9,6 @@ Set of gradle plugins to build Xamarin mobile application (iOS/Android) and libr
 ## Install
 Install in local repository 
 ```bash
-gradlew install
+./gradlew install
 ```
 
